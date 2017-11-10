@@ -2,7 +2,7 @@ List of the jQuery features used by FullCalendar.
 
 ### $.isPlainObject(o)
 ### $.isArray(o)
-  * Array.isArray(arr);
+    Array.isArray(arr);
 ### $.isFunction(o)
 ### $('selector').data('string')
 ### $('selector').data('string', value)
@@ -11,9 +11,9 @@ List of the jQuery features used by FullCalendar.
 ### $('html').appendTo(elem)
 ### $('selector').prepend(elem)
 ### $('selector').append(elem)
-  * parent.appendChild(elem);
+    parent.appendChild(elem);
 ### $('selector').remove()
-  * el.parentNode.removeChild(el);
+    el.parentNode.removeChild(el);
 ### $('selector').width()
 ### $('selector').height()
 ### $('selector').parent()
@@ -30,7 +30,7 @@ List of the jQuery features used by FullCalendar.
 ### $('selector').off('click.fc')
 ### $('selector').is(':visible')
 ### $('selector').outerHeight(false)
-  * el.offsetHeight
+    el.offsetHeight
 ### $('selector').outerHeight(true) //Includes margin
     function outerHeight(el) {
       var height = el.offsetHeight;
@@ -40,12 +40,12 @@ List of the jQuery features used by FullCalendar.
     }
     outerHeight(el);
 ### $('selector').empty()
-  * el.innerHTML = '';
+    el.innerHTML = '';
 ### $(window).resize(...)
 ### $(window).unbind('resize', this.windowResizeProxy)
 ### $.each(o, function(n,f) {})
 ### $.extend({}, proto)
-  * Object.Assign({}, proto) //Polyfill required for IE
+    Object.Assign({}, proto) //Polyfill required for IE
 ### $('selector').not('.class')
 ### $('selector').find('h2')
 ### $('selector').text(text)
