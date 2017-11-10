@@ -53,6 +53,17 @@ List of the jQuery features used by FullCalendar.
 ### $.Deferred()
 ### $.grep(v, function(source) {})
 ### $('selector').closest()
+    function(el, selector) {  
+      var matchesSelector = el.matches || el.matchesSelector || el.msMatchesSelector || el.mozMatchesSelector || el.webkitMatchesSelector || el.oMatchesSelector; 
+       while (el) {  
+       if (matchesSelector.call(el,selector)) {  
+         return el;  
+       } else {  
+         el = el.parentNode; 
+       }  
+     }  
+        return false; 
+    }; 
 ### $('selector').children()
 ### $('selector').offsetParent()
 ### $('selector').parents()
