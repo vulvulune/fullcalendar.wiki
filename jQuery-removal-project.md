@@ -57,4 +57,5 @@ List of the jQuery features used by FullCalendar.
 ### $('selector').offsetParent()
 ### $('selector').parents()
 
+
 Most of the jQuery alternatives are from http://youmightnotneedjquery.com/
