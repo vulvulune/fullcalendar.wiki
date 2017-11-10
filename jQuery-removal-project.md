@@ -1,4 +1,4 @@
-List of the jQuery features use by FullCalendar.
+List of the jQuery features used by FullCalendar.
 
 * $.isPlainObject(o)
 * $.isArray(o)
