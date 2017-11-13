@@ -1,66 +1,143 @@
 List of the jQuery features used by FullCalendar.
 
-### $.isPlainObject(o)
+Compatiblity level: IE11+
 
-### $.isArray(o)
+### 1: $.isPlainObject(o)
+   * [ ] Validated by arshaw
+   * Replacement type: Util function
+
+    function isPlainObject(obj) { //From JQuery source code
+		var proto, Ctor;
+
+		// Detect obvious negatives
+		// Use toString instead of jQuery.type to catch host objects
+		if ( !obj || toString.call( obj ) !== "[object Object]" ) {
+			return false;
+		}
+		proto = getProto( obj );
+		// Objects with no prototype (e.g., `Object.create( null )`) are plain
+		if ( !proto ) {
+			return true;
+		}
+
+		// Objects with prototype are plain iff they were constructed by a global Object function
+		Ctor = hasOwn.call( proto, "constructor" ) && proto.constructor;
+		return typeof Ctor === "function" && fnToString.call( Ctor ) === ObjectFunctionString;
+	}
+### 2: $.isArray(o)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     Array.isArray(arr);
-### $.isFunction(o)
+### 3: $.isFunction(o)
+   * [ ] Validated by arshaw
+   * Replacement type: Util function
+
     return typeof obj === "function" && typeof obj.nodeType !== "number"; //From jQuery source
-### $('selector').data('string')
-    el.dataset.string //IE11+
-    ele.getAttribute('data-string') //Old IE
-### $('selector').data('string', value)
-### $('selector').removeData('string')
-### $('html').prependTo(elem)
-### $('html').appendTo(elem)
-### $('selector').prepend(elem)
+### 4: $('selector').data('string')
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    el.dataset.string
+### 5: $('selector').data('string', value)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    el.dataset.string = value
+### 6: $('selector').removeData('string')
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    delete el.dataset.string;
+### 7: $('html').prependTo(elem)
+### 8: $('html').appendTo(elem)
+### 9: $(parent).prepend(elem)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     parent.insertBefore(el, parent.firstChild);
-### $('selector').append(elem)
+### 10: $(parent).append(elem)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     parent.appendChild(elem);
-### $('selector').remove()
+### 11: $('selector').remove()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.parentNode.removeChild(el);
-### $('selector').width()
-### $('selector').height()
-### $('selector').parent()
+### 12: $('selector').width()
+### 13: $('selector').height()
+### 14: $('selector').parent()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.parentNode
-### $('selector').css({width: '100%', ...})
-### $('selector').addClass('class');   
-    if (el.classList)
-      el.classList.add(className);
-    else
-      el.className += ' ' + className;`
-### $('selector').on('click.fc', 'a[data-goto]', (ev) => {})
+### 15: $('selector').css({width: '100%', ...})
+   CSS Properties:
+
+     * border
+     * border-left-width
+     * border-right-width
+     * bottom
+     * direction
+     * display
+     * height
+     * left
+     * margin
+     * margin-left
+     * margin-right
+     * opacity
+     * overflow
+     * overflow-x
+     * overflow-y
+     * padding
+     * position
+     * right
+     * top
+     * visibility
+     * width
+     * zIndex
+### 16: $('selector').addClass('class');   
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    el.classList.add(className);`
+### 17: $('selector').on('click.fc', 'a[data-goto]', (ev) => {})
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.addEventListener(eventName, eventHandler);
-### $('selector').removeClass('class')
-    if (el.classList)
-      el.classList.remove(className);
-    else
-      el.className = el.className.replace(new RegExp('(^|\\b)' + className.split(' ').join('|') + '(\\b|$)', 'gi'), ' ');
-### $('selector').hasClass('class')
-    if (el.classList)
-      el.classList.contains(className);
-    else
-      new RegExp('(^| )' + className + '( |$)', 'gi').test(el.className);
-### $('selector').toggleClass('class', bool)
-    if (el.classList) {
+### 18: $('selector').removeClass('class')
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+     el.classList.remove(className);
+### 19: $('selector').hasClass('class')
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    el.classList.contains(className);
+### 20: $('selector').toggleClass('class', bool)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
       el.classList.toggle(className);
-    } else {
-      var classes = el.className.split(' ');
-      var existingIndex = classes.indexOf(className);
+### 21: $('selector').off('click.fc')
+   * [ ] Validated by arshaw
+   * Replacement type: In code
 
-      if (existingIndex >= 0)
-        classes.splice(existingIndex, 1);
-      else
-        classes.push(className);
-
-      el.className = classes.join(' ');
-    }
-### $('selector').off('click.fc')
     el.removeEventListener(eventName, eventHandler);
-### $('selector').is(':visible')
-### $('selector').outerHeight(false)
+### 22: $('selector').is(':visible')
+### 23: $('selector').outerHeight(false)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.offsetHeight
-### $('selector').outerHeight(true) //Includes margin
+### 24: $('selector').outerHeight(true) //Includes margin
+   * [ ] Validated by arshaw
+   * Replacement type: Util function
+
     function outerHeight(el) {
       var height = el.offsetHeight;
       var style = getComputedStyle(el);
@@ -68,28 +145,48 @@ List of the jQuery features used by FullCalendar.
       return height;
     }
     outerHeight(el);
-### $('selector').empty()
+### 25: $('selector').empty()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.innerHTML = '';
-### $(window).resize(handler)
+### 26: $(window).resize(handler)
 Shorthand of .on( "resize", handler )
-### $(window).unbind('resize', this.windowResizeProxy)
+### 27: $(window).unbind('resize', this.windowResizeProxy)
 unbind() = off()
-### $.each(o, function(n,f) {})
+### 28: $.each(o, function(n,f) {})
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     array.forEach(function(item, i){
     });
-### $.extend({}, proto)
-    Object.Assign({}, proto) //Polyfill required for IE
-### $('selector').not('.class')
-### $('selector').find('h2')
+### 29: $.extend({}, proto)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    Object.Assign({}, proto)
+### 30: $('selector').not('.class')
+### 31: $('selector').find('h2')
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.querySelectorAll(selector);
-### $('selector').text(text)
+### 32: $('selector').text(text)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.textContent = text;
-### $.ajax(...)
-### $.Deferred()
-Replace with native promises. A polyfill is required for IE
-### $.grep(arr, function(source) {})
+### 33: $.ajax(...)
+### 34: $.Deferred()
+### 35: $.grep(arr, function(source) {})
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     arr.filter(function(source) {})
-### $('selector').closest()
+### 36: $('selector').closest()
+   * [ ] Validated by arshaw
+   * Replacement type: Util function
+
     function(el, selector) {  
       var matchesSelector = el.matches || el.matchesSelector || el.msMatchesSelector || el.mozMatchesSelector || el.webkitMatchesSelector || el.oMatchesSelector; 
        while (el) {  
@@ -101,11 +198,17 @@ Replace with native promises. A polyfill is required for IE
      }  
         return false; 
     }; 
-### $('selector').children()
+### 37: $('selector').children()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
     el.children
-### $('selector').offsetParent()
-    el.offsetParent || el
-### $('selector').parents()
+### 38: $('selector').offsetParent()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    el.offsetParent || document
+### 39: $('selector').parents()
 
 
 Most of the jQuery alternatives are from http://youmightnotneedjquery.com/
