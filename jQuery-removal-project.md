@@ -3,7 +3,7 @@ List of the jQuery features used by FullCalendar.
 Compatiblity level: IE11+
 
 ### 1: $.isPlainObject(o)
-   * [ ] Validated by vulvulune
+   * [x] Validated by vulvulune
    * Replacement type: In code (approximate)
 
     // take this...
@@ -28,7 +28,7 @@ Compatiblity level: IE11+
 
     Array.isArray(arr);
 ### 3: $.isFunction(o)
-   * [ ] Validated by vulvulune
+   * [x] Validated by vulvulune
    * Replacement type: In code
 
     typeof obj === "function"
@@ -49,7 +49,19 @@ Compatiblity level: IE11+
 
     delete el.dataset.string;
 ### 7: $('html').prependTo(elem)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    var div = document.createElement('div')
+    div.innerHTML = '<span class="msg">Hello world.</span>';
+    elem.insertBefore(div, elem.firstChild);
 ### 8: $('html').appendTo(elem)
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    var div = document.createElement('div')
+    div.innerHTML = '<span class="msg">Hello world.</span>';
+    elem.appendChild(div);
 ### 9: $(parent).prepend(elem)
    * [ ] Validated by arshaw
    * Replacement type: In code
@@ -142,7 +154,7 @@ Compatiblity level: IE11+
 
     el.offsetHeight
 ### 24: $('selector').outerHeight(true) //Includes margin
-   * [ ] Validated by vulvulune
+   * [X] Validated by vulvulune
    * Replacement type: In code
 
     // Refactor out use of outerHeight(true) !!!
