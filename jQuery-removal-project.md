@@ -3,49 +3,48 @@ List of the jQuery features used by FullCalendar.
 Compatiblity level: IE11+
 
 ### 1: $.isPlainObject(o)
-   * [ ] Validated by arshaw
-   * Replacement type: Util function
+   * [ ] Validated by vulvulune
+   * Replacement type: In code (approximate)
 
-    function isPlainObject(obj) { //From JQuery source code
-		var proto, Ctor;
+    // take this...
+    if ($.isPlainObject(a)) {
+        //
+    }
+    else if ($.isArray(a)) {
+        //
+    }
 
-		// Detect obvious negatives
-		// Use toString instead of jQuery.type to catch host objects
-		if ( !obj || toString.call( obj ) !== "[object Object]" ) {
-			return false;
-		}
-		proto = getProto( obj );
-		// Objects with no prototype (e.g., `Object.create( null )`) are plain
-		if ( !proto ) {
-			return true;
-		}
+    // and convert to...
+    if (Array.isArray(a)) {
+        //
+    }
+    else if (typeof a === 'object') {
+        //
+    }
 
-		// Objects with prototype are plain iff they were constructed by a global Object function
-		Ctor = hasOwn.call( proto, "constructor" ) && proto.constructor;
-		return typeof Ctor === "function" && fnToString.call( Ctor ) === ObjectFunctionString;
-	}
 ### 2: $.isArray(o)
-   * [ ] Validated by arshaw
+   * [x] Validated by arshaw
    * Replacement type: In code
 
     Array.isArray(arr);
 ### 3: $.isFunction(o)
-   * [ ] Validated by arshaw
-   * Replacement type: Util function
+   * [ ] Validated by vulvulune
+   * Replacement type: In code
 
-    return typeof obj === "function" && typeof obj.nodeType !== "number"; //From jQuery source
+    typeof obj === "function"
+
 ### 4: $('selector').data('string')
-   * [ ] Validated by arshaw
+   * [x] Validated by arshaw
    * Replacement type: In code
 
     el.dataset.string
 ### 5: $('selector').data('string', value)
-   * [ ] Validated by arshaw
+   * [x] Validated by arshaw
    * Replacement type: In code
 
     el.dataset.string = value
 ### 6: $('selector').removeData('string')
-   * [ ] Validated by arshaw
+   * [x] Validated by arshaw
    * Replacement type: In code
 
     delete el.dataset.string;
@@ -104,10 +103,15 @@ Compatiblity level: IE11+
 
     el.classList.add(className);`
 ### 17: $('selector').on('click.fc', 'a[data-goto]', (ev) => {})
-   * [ ] Validated by arshaw
+   * [ ] Validated by vulvulune
    * Replacement type: In code
 
-    el.addEventListener(eventName, eventHandler);
+    el.addEventListener(eventName, function(ev) {
+        if (/* somehow test that ev.currentTarget matches a[data-goto] */) {
+            //
+        }
+    });
+
 ### 18: $('selector').removeClass('class')
    * [ ] Validated by arshaw
    * Replacement type: In code
@@ -124,10 +128,13 @@ Compatiblity level: IE11+
 
       el.classList.toggle(className);
 ### 21: $('selector').off('click.fc')
-   * [ ] Validated by arshaw
+   * [ ] Validated by vulvulune
    * Replacement type: In code
 
     el.removeEventListener(eventName, eventHandler);
+
+    // NOTE!::: can't use namespaced events anymore (the .fc part) and MUST specify a function argument. We'll have to tackle these case-by-case and make sure we retain a function handle always.
+
 ### 22: $('selector').is(':visible')
 ### 23: $('selector').outerHeight(false)
    * [ ] Validated by arshaw
@@ -135,16 +142,11 @@ Compatiblity level: IE11+
 
     el.offsetHeight
 ### 24: $('selector').outerHeight(true) //Includes margin
-   * [ ] Validated by arshaw
-   * Replacement type: Util function
+   * [ ] Validated by vulvulune
+   * Replacement type: In code
 
-    function outerHeight(el) {
-      var height = el.offsetHeight;
-      var style = getComputedStyle(el);
-      height += parseInt(style.marginTop) + parseInt(style.marginBottom);
-      return height;
-    }
-    outerHeight(el);
+    // Refactor out use of outerHeight(true) !!!
+    // Even if we need to change margins -> padding. that's okay.
 ### 25: $('selector').empty()
    * [ ] Validated by arshaw
    * Replacement type: In code
@@ -161,10 +163,12 @@ unbind() = off()
     array.forEach(function(item, i){
     });
 ### 29: $.extend({}, proto)
-   * [ ] Validated by arshaw
+   * [ ] Validated by vulvulune
    * Replacement type: In code
 
-    Object.Assign({}, proto)
+    Object.assign({}, proto)
+    // NOTE!::: not supported in IE11 --- will need a util func
+
 ### 30: $('selector').not('.class')
 ### 31: $('selector').find('h2')
    * [ ] Validated by arshaw
