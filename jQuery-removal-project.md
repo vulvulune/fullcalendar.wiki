@@ -52,16 +52,12 @@ Compatiblity level: IE11+
    * [ ] Validated by arshaw
    * Replacement type: In code
 
-    var div = document.createElement('div')
-    div.innerHTML = '<span class="msg">Hello world.</span>';
-    elem.insertBefore(div, elem.firstChild);
+    elem.insertAdjacentHTML('afterbegin', 'html');
 ### 8: $('html').appendTo(elem)
    * [ ] Validated by arshaw
    * Replacement type: In code
 
-    var div = document.createElement('div')
-    div.innerHTML = '<span class="msg">Hello world.</span>';
-    elem.appendChild(div);
+    elem.insertAdjacentHTML('beforeend', 'html');
 ### 9: $(parent).prepend(elem)
    * [ ] Validated by arshaw
    * Replacement type: In code
