@@ -74,7 +74,15 @@ Compatiblity level: IE11+
 
     el.parentNode.removeChild(el);
 ### 12: $('selector').width()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    el.width; 
 ### 13: $('selector').height()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+
+    el.height; 
 ### 14: $('selector').parent()
    * [ ] Validated by arshaw
    * Replacement type: In code
@@ -111,7 +119,7 @@ Compatiblity level: IE11+
 
     el.classList.add(className);`
 ### 17: $('selector').on('click.fc', 'a[data-goto]', (ev) => {})
-   * [ ] Validated by vulvulune
+   * [X] Validated by vulvulune
    * Replacement type: In code
 
     el.addEventListener(eventName, function(ev) {
@@ -136,7 +144,7 @@ Compatiblity level: IE11+
 
       el.classList.toggle(className);
 ### 21: $('selector').off('click.fc')
-   * [ ] Validated by vulvulune
+   * [X] Validated by vulvulune
    * Replacement type: In code
 
     el.removeEventListener(eventName, eventHandler);
@@ -144,6 +152,11 @@ Compatiblity level: IE11+
     // NOTE!::: can't use namespaced events anymore (the .fc part) and MUST specify a function argument. We'll have to tackle these case-by-case and make sure we retain a function handle always.
 
 ### 22: $('selector').is(':visible')
+    * [ ] Validated by arshaw
+    * Replacement type: In code 
+
+    Dépends of the context, the :visible selector is pretty complex. In some case, a test on hidden or visible is enough. 
+
 ### 23: $('selector').outerHeight(false)
    * [ ] Validated by arshaw
    * Replacement type: In code
@@ -171,13 +184,17 @@ unbind() = off()
     array.forEach(function(item, i){
     });
 ### 29: $.extend({}, proto)
-   * [ ] Validated by vulvulune
-   * Replacement type: In code
+   * [X] Validated by vulvulune
+   * Replacement type: Function
 
     Object.assign({}, proto)
-    // NOTE!::: not supported in IE11 --- will need a util func
+    // NOTE!::: not supported in IE11 --- will need a util func => Find a polyfill and simplify it beacause in fullcalendar, the first parameter is always `{}`
 
 ### 30: $('selector').not('.class')
+   * [ ] Validated by arshaw
+   * Replacement type: In code
+ 
+    if (!elem.hasClass('class')) { ... }
 ### 31: $('selector').find('h2')
    * [ ] Validated by arshaw
    * Replacement type: In code
@@ -200,7 +217,7 @@ unbind() = off()
    * Replacement type: Util function
 
     function(el, selector) {  
-      var matchesSelector = el.matches || el.matchesSelector || el.msMatchesSelector || el.mozMatchesSelector || el.webkitMatchesSelector || el.oMatchesSelector; 
+      var matchesSelector = el.matches || el.msMatchesSelector; 
        while (el) {  
        if (matchesSelector.call(el,selector)) {  
          return el;  
@@ -221,10 +238,15 @@ unbind() = off()
 
     el.offsetParent || document
 ### 39: $('selector').parents()
+   * [ ] Validated by arshaw
+   * Replacement type: In code
 
-
-
-
+   var parent = el.offsetParent || document;
+   while (parent)
+   {
+     /* parent...*/
+     parent = parent.offsetParent || document;
+   }
 
 
 Most of the jQuery alternatives are from http://youmightnotneedjquery.com/
