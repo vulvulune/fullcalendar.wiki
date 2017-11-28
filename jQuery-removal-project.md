@@ -152,10 +152,10 @@ Compatiblity level: IE11+
     // NOTE!::: can't use namespaced events anymore (the .fc part) and MUST specify a function argument. We'll have to tackle these case-by-case and make sure we retain a function handle always.
 
 ### 22: $('selector').is(':visible')
-    * [ ] Validated by arshaw
-    * Replacement type: In code 
+   * [ ] Validated by arshaw
+   * Replacement type: In code 
 
-    Dépends of the context, the :visible selector is pretty complex. In some case, a test on hidden or visible is enough. 
+    Dépends of the context, the :visible selector is pretty complex. 
 
 ### 23: $('selector').outerHeight(false)
    * [ ] Validated by arshaw
