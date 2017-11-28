@@ -188,7 +188,7 @@ unbind() = off()
    * Replacement type: Function
 
     Object.assign({}, proto)
-    // NOTE!::: not supported in IE11 --- will need a util func => Find a polyfill and simplify it beacause in fullcalendar, the first parameter is always `{}`
+    // NOTE!::: not supported in IE11 --- will need a util func => Find a polyfill
 
 ### 30: $('selector').not('.class')
    * [ ] Validated by arshaw
