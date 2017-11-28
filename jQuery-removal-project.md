@@ -132,7 +132,7 @@ Compatiblity level: IE11+
    * [ ] Validated by arshaw
    * Replacement type: In code
 
-     el.classList.remove(className);
+    el.classList.remove(className);
 ### 19: $('selector').hasClass('class')
    * [ ] Validated by arshaw
    * Replacement type: In code
@@ -142,7 +142,7 @@ Compatiblity level: IE11+
    * [ ] Validated by arshaw
    * Replacement type: In code
 
-      el.classList.toggle(className);
+    el.classList.toggle(className);
 ### 21: $('selector').off('click.fc')
    * [X] Validated by vulvulune
    * Replacement type: In code
@@ -241,12 +241,12 @@ unbind() = off()
    * [ ] Validated by arshaw
    * Replacement type: In code
 
-   var parent = el.offsetParent || document;
-   while (parent)
-   {
-     /* parent...*/
-     parent = parent.offsetParent || document;
-   }
+    var parent = el.parentNode;
+    while (parent)
+    {
+      /* parent...*/
+      parent = parent.parentNode;
+    }
 
 
 Most of the jQuery alternatives are from http://youmightnotneedjquery.com/
